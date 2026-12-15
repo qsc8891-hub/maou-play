@@ -41,7 +41,8 @@ const A = {
     const m = MANIFEST[key]; if (!m) return c;
     const im = this.img['u_' + key];
     const draw = () => {
-      const bh = m.h, s = (size * 0.86) / Math.max(bh, 1);
+      const fit = Math.min((size * 0.86) / Math.max(m.h, 1), (size * 0.92) / Math.max(m.w || m.h, 1));
+      const s = fit >= 1 ? Math.floor(fit) : fit;   // 정수 배율이면 픽셀이 고르게 보인다
       const w = m.fw * s, h = m.fh * s;
       ctx.clearRect(0, 0, size, size);
       ctx.drawImage(im, 0, 0, m.fw, m.fh, size / 2 - m.cx * s, size * 0.95 - m.foot * s, w, h);
