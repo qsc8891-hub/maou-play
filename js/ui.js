@@ -180,7 +180,7 @@ const UI = {
         const n = this.mult || Math.max(1, G.maxAffordable(s.id));
         const cost = G.statCostN(s.id, n), can = !maxed && S.gold >= D.statCost(s.id, L);
         const cur = D.statValue(s.id, L), nxt = D.statValue(s.id, Math.min(s.max, L + n));
-        const milestone = (s.id === 'atk' || s.id === 'hp') ? `<span class="badge" style="color:#ffcf4a">Lv.${(Math.floor(L / 25) + 1) * 25} 달성 시 ×2</span>` : '';
+        const milestone = (s.id === 'atk' || s.id === 'hp') ? `<span class="badge" style="color:#feae34">Lv.${(Math.floor(L / 25) + 1) * 25} 달성 시 ×2</span>` : '';
         h += `<div class="card row"><div class="stat-ic">${U.ic(s.icon, 34)}</div><div class="grow"><div class="t-name">${s.name} <span class="lv">Lv.${L}${s.max < Infinity ? '/' + s.max : ''}</span></div><div class="t-val">${D.statFmt(s.id, cur)} → ${maxed ? 'MAX' : D.statFmt(s.id, nxt)}</div>${milestone}</div>
           <button class="btn ${can ? 'gold' : 'gray'}" data-act="upg" data-id="${s.id}" ${maxed ? 'disabled' : ''}><span class="btn-col">${maxed ? 'MAX' : `<span>강화 ${n > 1 ? '×' + n : ''}</span><span class="sub">${U.ic('a23', 14)}${U.fmt(cost)}</span>`}</span></button></div>`;
       }
@@ -188,14 +188,14 @@ const UI = {
       h += `<div class="tiny center" style="margin-bottom:6px">마력석으로 스킬을 강화하세요. 마력석은 사냥·던전·미션에서 얻어요.</div>`;
       for (const s of D.SKILLS) {
         const lv = S.skills[s.id], locked = S.maxStage < s.unlock, cost = D.skillLvCost(lv);
-        h += `<div class="card row ${locked ? 'locked' : ''}" style="${locked ? 'opacity:.5' : ''}"><div class="stat-ic">${U.ic(s.icon, 34)}</div><div class="grow"><div class="t-name">${s.name} <span class="lv">Lv.${lv}</span></div><div class="t-desc">${s.desc.replace('{m}', Math.round(D.skillMul(s, lv) * 100) + '%')} · 쿨 ${s.cd}초</div>${locked ? `<div class="t-desc" style="color:#ff8a8a">${G.stageLabel(s.unlock)} 도달 시 해금</div>` : ''}</div>
+        h += `<div class="card row ${locked ? 'locked' : ''}" style="${locked ? 'opacity:.5' : ''}"><div class="stat-ic">${U.ic(s.icon, 34)}</div><div class="grow"><div class="t-name">${s.name} <span class="lv">Lv.${lv}</span></div><div class="t-desc">${s.desc.replace('{m}', Math.round(D.skillMul(s, lv) * 100) + '%')} · 쿨 ${s.cd}초</div>${locked ? `<div class="t-desc" style="color:#f6757a">${G.stageLabel(s.unlock)} 도달 시 해금</div>` : ''}</div>
           <button class="btn purple" data-act="skillUp" data-id="${s.id}" ${locked || S.mana < cost ? 'disabled' : ''}><span class="btn-col"><span>강화</span><span class="sub">${U.ic('c1', 14)}${U.fmt(cost)}</span></span></button></div>`;
       }
     } else {
       const souls = D.soulsFor(S.runMax), unlocked = S.runMax >= D.PRESTIGE_STAGE;
-      h += `<div class="card center"><div style="font-size:30px">${U.ic('c0', 44)}</div><div class="t-name">보유한 마왕의 혼: <b style="color:#c98aff">${U.fmt(S.souls)}</b></div>
+      h += `<div class="card center"><div style="font-size:30px">${U.ic('c0', 44)}</div><div class="t-name">보유한 마왕의 혼: <b style="color:#b55088">${U.fmt(S.souls)}</b></div>
         <p class="t-desc">「재봉인」을 하면 스테이지·골드·능력치가 초기화되지만, 도달한 스테이지에 비례해 <b>마왕의 혼</b>을 얻어요.<br>몬스터·장비·보석은 유지됩니다.</p>
-        <div class="t-desc">이번 회차 최고: <b>${G.stageLabel(S.runMax)}</b> · 획득 예정: <b style="color:#c98aff">${U.fmt(souls)}</b></div>
+        <div class="t-desc">이번 회차 최고: <b>${G.stageLabel(S.runMax)}</b> · 획득 예정: <b style="color:#b55088">${U.fmt(souls)}</b></div>
         <button class="btn ${unlocked ? 'purple' : 'gray'} wide mt8" data-act="prestige" ${unlocked ? '' : 'disabled'}>${unlocked ? '재봉인하고 혼 받기' : `${G.stageLabel(D.PRESTIGE_STAGE)} 도달 시 해금`}</button></div>
         <div class="sec-title">영혼 각인 <small>영구 강화</small></div>`;
       for (const p of D.PERKS) {
@@ -269,7 +269,7 @@ const UI = {
     const lv = isM ? S.summonLv : S.gearSummonLv, xp = isM ? S.summonXp : S.gearSummonXp;
     const rates = isM ? D.SUMMON.monRates : D.SUMMON.gearRates;
     h += `<div class="summon-hero"><div><b>${isM ? '마계의 문' : '마왕의 무기고'}</b><small>${isM ? '흩어진 부하들을 다시 불러모으자!' : '전설의 장비가 잠들어 있다'}</small></div></div>`;
-    h += `<div class="card"><div class="flex-between"><b class="t-name">소환 레벨 ${lv}</b><span class="tiny">${xp}/${D.SUMMON.levelXp(lv)}</span></div><div class="q-prog"><div style="height:100%;width:${100 * xp / D.SUMMON.levelXp(lv)}%;background:#c66bff"></div></div>
+    h += `<div class="card"><div class="flex-between"><b class="t-name">소환 레벨 ${lv}</b><span class="tiny">${xp}/${D.SUMMON.levelXp(lv)}</span></div><div class="q-prog"><div style="height:100%;width:${100 * xp / D.SUMMON.levelXp(lv)}%;background:#b55088"></div></div>
       <div class="rates">${rates.map((r, i) => `<span class="rtxt${i}">${D.RARITY[i].name} ${(i >= 2 ? r * D.SUMMON.levelBonus(lv) : r).toFixed(2)}%</span>`).join('')}</div></div>`;
     const act = isM ? 'sumM' : 'sumE', tk = isM ? S.tickets : S.gearTickets;
     h += `<div class="sum-btns">
@@ -321,7 +321,7 @@ const UI = {
       case 'perk': if (G.perkUp(id)) Audio2.play('upgrade'); break;
       case 'prestige': {
         const souls = D.soulsFor(S.runMax);
-        this.confirm(`정말 재봉인할까요?<br><br>스테이지·골드·능력치가 초기화되고<br><b style="color:#c98aff">마왕의 혼 ${U.fmt(souls)}</b>을 얻습니다.`, '재봉인', ok => {
+        this.confirm(`정말 재봉인할까요?<br><br>스테이지·골드·능력치가 초기화되고<br><b style="color:#b55088">마왕의 혼 ${U.fmt(souls)}</b>을 얻습니다.`, '재봉인', ok => {
           if (!ok) return; G.prestige(); B.enemies = []; B.boss = null; B.resetHP(); B.startWalk(1.5);
           this.banner('재봉인 완료!', `마왕의 혼 ${U.fmt(souls)} 획득 — 더 강하게 돌아왔다!`, 2600); Audio2.play('victory');
         });
@@ -395,7 +395,7 @@ const UI = {
   showSummon(isM, res, n, mode) {
     const best = Math.max(...res.map(r => r.r));
     const cards = res.map((r, i) => {
-      if (isM) { const m = G.mon(r.id); return `<div class="mcard rc${m.r} ${m.r >= 3 ? 'glow' + m.r : ''}" style="animation-delay:${i * 0.07}s"><canvas data-portrait="${m.sprite}"></canvas>${r.isNew ? '<span class="st" style="color:#5be37a">NEW</span>' : ''}<div class="nm rtxt${m.r}">${m.name}</div></div>`; }
+      if (isM) { const m = G.mon(r.id); return `<div class="mcard rc${m.r} ${m.r >= 3 ? 'glow' + m.r : ''}" style="animation-delay:${i * 0.07}s"><canvas data-portrait="${m.sprite}"></canvas>${r.isNew ? '<span class="st" style="color:#63c74d">NEW</span>' : ''}<div class="nm rtxt${m.r}">${m.name}</div></div>`; }
       const def = D.GEAR_SLOTS.find(s => s.id === r.slot);
       return `<div class="gitem rc${r.r} ${r.r >= 4 ? 'glow' + Math.min(4, r.r) : ''}" style="animation-delay:${i * 0.07}s">${U.ic(def.icons[r.r], 36)}<span class="stars">${'★'.repeat(r.idx % 4 + 1)}</span></div>`;
     }).join('');
@@ -477,7 +477,7 @@ const UI = {
       h += `<p class="tiny">초기화까지 ${U.timeLeft(U.msToMidnight())} · 미션 완료 시 패스 경험치 +${D.passXpDaily}</p>`;
       for (const d of D.DAILY) {
         const p = Math.min(S.daily.p[d.id] || 0, d.goal), done = p >= d.goal, got = S.daily.c[d.id], rl = G.rewardList(d.r)[0];
-        h += `<div class="card row"><div class="grow"><div class="t-name">${d.name}</div><div class="q-prog"><div style="height:100%;width:${100 * p / d.goal}%;background:#5be37a"></div><span style="position:absolute;inset:0;font-size:9px;text-align:center;line-height:12px">${p}/${d.goal}</span></div></div>
+        h += `<div class="card row"><div class="grow"><div class="t-name">${d.name}</div><div class="q-prog"><div style="height:100%;width:${100 * p / d.goal}%;background:#63c74d"></div><span style="position:absolute;inset:0;font-size:9px;text-align:center;line-height:12px">${p}/${d.goal}</span></div></div>
           <button class="btn small ${done && !got ? 'gold' : 'gray'}" data-act="dailyClaim" data-id="${d.id}" ${done && !got ? '' : 'disabled'}>${got ? '완료' : `${U.ic(rl.ic, 14)}${rl.label}`}</button></div>`;
       }
       const all = D.DAILY.every(d => S.daily.c[d.id]);
@@ -494,7 +494,7 @@ const UI = {
   m_pass() {
     const L = G.passLv(), xp = S.pass.xp % D.PASS.xpPerLv;
     let h = `<h2>마왕 패스</h2><p class="tiny center">${D.PASS.name}</p>
-      <div class="card"><div class="flex-between"><b>Lv.${L}/${D.PASS.levels}</b><span class="tiny">${L >= D.PASS.levels ? 'MAX' : xp + '/' + D.PASS.xpPerLv}</span></div><div class="q-prog"><div style="height:100%;width:${L >= D.PASS.levels ? 100 : xp}%;background:linear-gradient(90deg,#ffcf4a,#ff8a3a)"></div></div><div class="tiny mt8">경험치: 일일 미션 · 사냥 · 보스 처치</div></div>
+      <div class="card"><div class="flex-between"><b>Lv.${L}/${D.PASS.levels}</b><span class="tiny">${L >= D.PASS.levels ? 'MAX' : xp + '/' + D.PASS.xpPerLv}</span></div><div class="q-prog"><div style="height:100%;width:${L >= D.PASS.levels ? 100 : xp}%;background:linear-gradient(90deg,#feae34,#f77622)"></div></div><div class="tiny mt8">경험치: 일일 미션 · 사냥 · 보스 처치</div></div>
       ${S.pass.premium ? '' : `<button class="btn gold wide" data-act="buy" data-id="pass">프리미엄 패스 해금 ₩${D.IAP.find(p => p.id === 'pass').price.toLocaleString()}</button>`}
       <button class="btn green wide mt8" data-act="passAll">받을 수 있는 보상 모두 받기</button>
       <div class="pass-row mt8"><span></span><b class="center tiny">무료</b><b class="center tiny" style="color:var(--gold)">프리미엄</b></div>`;

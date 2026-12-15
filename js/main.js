@@ -60,7 +60,7 @@ function cutscene(done) {
     const l = lines[i];
     el.querySelector('.who').textContent = l.who; el.querySelector('.txt').textContent = l.text;
     cv.style.opacity = l.pose === 'dim' ? 0 : 1;
-    cv.style.filter = l.pose === 'glow' ? 'brightness(0) drop-shadow(0 0 12px #f00)' : 'none';
+    cv.style.filter = l.pose === 'glow' ? 'brightness(0) drop-shadow(0 0 12px #e43b44)' : 'none';
     cv.style.width = cv.style.height = l.pose === 'big' ? '240px' : l.pose === 'small' ? '110px' : '160px';
     if (l.pose === 'small') Audio2.play('hit', 0.6);
     if (l.pose === 'glow') Audio2.play('boss', 0.6);

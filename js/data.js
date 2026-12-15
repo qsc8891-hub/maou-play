@@ -3,12 +3,12 @@
 const D = {
   version: 1,
   RARITY: [
-    { name: '일반', color: '#a7b0bd' },
-    { name: '희귀', color: '#4aa3ff' },
-    { name: '영웅', color: '#b26bff' },
-    { name: '전설', color: '#ffb020' },
-    { name: '신화', color: '#ff4d6d' },
-    { name: '초월', color: '#4dfff0' },
+    { name: '일반', color: '#8b9bb4' },
+    { name: '희귀', color: '#0099db' },
+    { name: '영웅', color: '#b55088' },
+    { name: '전설', color: '#feae34' },
+    { name: '신화', color: '#e43b44' },
+    { name: '초월', color: '#2ce8f5' },
   ],
 
   // ── 마왕 능력치 (골드 강화) ──
